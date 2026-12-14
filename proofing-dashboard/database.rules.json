@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "proofing": {
+      ".read": true,
+      ".write": "auth != null || true",
+      "latest": { ".validate": "newData.hasChildren(['suhu','kelembapan','gas','ts'])" },
+      "history": { ".indexOn": ["ts"] }
+    }
+  }
+}

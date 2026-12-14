@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoring Ruang Proofing</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1>Monitoring Ruang Proofing</h1>
+        <p>PT Roti Rolla Bojonegoro · ESP32-S3, SHT40, MiCS-5524</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="conn" class="conn conn-wait">Menghubungkan…</span>
+      <button id="notifBtn" class="btn" type="button">Aktifkan notifikasi</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="statusCard" class="status status-wait" aria-live="polite">
+      <div class="status-main">
+        <p class="label">Status ruang proofing</p>
+        <h2 id="statusText">MENUNGGU DATA</h2>
+        <p id="statusHint" class="hint">Belum ada data dari perangkat.</p>
+      </div>
+      <div class="status-meta">
+        <p class="label">Pembaruan terakhir</p>
+        <p id="lastUpdate" class="meta-val">–</p>
+        <p id="modeNote" class="hint"></p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <p class="label">Suhu</p>
+        <p class="value"><span id="tempVal">--</span><small>°C</small></p>
+        <div class="bar"><i id="tempBar"></i></div>
+        <p class="hint">Waspada ≥ <span id="tWarn"></span> °C · Bahaya &gt; <span id="tDanger"></span> °C</p>
+      </article>
+
+      <article class="card">
+        <p class="label">Kelembapan</p>
+        <p class="value"><span id="rhVal">--</span><small>%RH</small></p>
+        <div class="bar"><i id="rhBar"></i></div>
+        <p class="hint">Waspada ≥ <span id="hWarn"></span>% · Bahaya &gt; <span id="hDanger"></span>%</p>
+      </article>
+
+      <article class="card">
+        <p class="label">Respons gas (MiCS-5524)</p>
+        <p class="value"><span id="gasVal">--</span><small>mV</small></p>
+        <div class="bar"><i id="gasBar"></i></div>
+        <p class="hint" id="gasHint">Perubahan dibanding baseline awal.</p>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="card chart-card">
+        <div class="card-head"><h3>Suhu dan kelembapan</h3><span class="hint">60 data terakhir</span></div>
+        <div class="chart-box"><canvas id="chartTH"></canvas></div>
+      </article>
+      <article class="card chart-card">
+        <div class="card-head"><h3>Respons gas</h3><span class="hint">60 data terakhir</span></div>
+        <div class="chart-box"><canvas id="chartGas"></canvas></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h3>Riwayat perubahan status</h3></div>
+      <ul id="log" class="log"><li class="hint">Belum ada perubahan status.</li></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Sistem hanya memantau dan memberi peringatan, tidak mengendalikan suhu otomatis.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
